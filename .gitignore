@@ -1,0 +1,23 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+venv/
+__pycache__/
+*.pyc
+*.pkl
+*.h5
+artifacts/
+*.zip
+*.csv
+venv/
+__pycache__/
+*.pyc
+*.zip
+*.csv
+processed_combine_asl_dataset 3/
+backup_processed_dataset/
+raw_asl_dataset/
+own_dataset/
+data/
+artifacts/

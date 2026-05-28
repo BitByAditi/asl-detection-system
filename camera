@@ -1,0 +1,71 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import cv2
+
+
+@dataclass
+class CameraReadResult:
+    ok: bool
+    frame: object | None
+    error: str | None = None
+
+
+class CameraManager:
+    def __init__(self) -> None:
+        self.capture = None
+        self.source = None
+        self.is_running = False
+
+    def start(self, source: int | str) -> tuple[bool, str]:
+        self.stop()
+
+        try:
+            self.capture = cv2.VideoCapture(source)
+        except Exception as exc:
+            self.capture = None
+            self.is_running = False
+            message = f"Camera status: failed to create capture ({exc})"
+            print(message, flush=True)
+            return False, message
+
+        if self.capture is None or not self.capture.isOpened():
+            self.stop()
+            message = f"Camera status: failed to open source {source}"
+            print(message, flush=True)
+            return False, message
+
+        self.source = source
+        self.is_running = True
+        message = f"Camera status: opened source {source}"
+        print(message, flush=True)
+        return True, message
+
+    def read(self) -> CameraReadResult:
+        if self.capture is None or not self.is_running:
+            return CameraReadResult(ok=False, frame=None, error="Camera is not running.")
+
+        try:
+            ok, frame = self.capture.read()
+        except Exception as exc:
+            error = f"Camera read failed: {exc}"
+            print(error, flush=True)
+            return CameraReadResult(ok=False, frame=None, error=error)
+
+        if not ok or frame is None:
+            error = "Camera read failed."
+            print(error, flush=True)
+            return CameraReadResult(ok=False, frame=None, error=error)
+
+        return CameraReadResult(ok=True, frame=frame, error=None)
+
+    def stop(self) -> None:
+        if self.capture is not None:
+            try:
+                self.capture.release()
+            except Exception:
+                pass
+        self.capture = None
+        self.is_running = False
+        self.source = None

@@ -1,0 +1,11 @@
+numpy
+joblib
+scikit-learn
+
+# MediaPipe "solutions" API (mp.solutions.*) is used by engine.py/hand_tracker.py.
+# Newer/alternate mediapipe builds may not expose mp.solutions at all.
+mediapipe==0.10.9
+protobuf==3.20.3
+
+# MediaPipe depends on the contrib build of OpenCV.
+opencv-contrib-python==4.13.0.92
